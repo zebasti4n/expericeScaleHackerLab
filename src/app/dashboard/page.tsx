@@ -1,11 +1,12 @@
 'use client'
 
-import { useSession } from 'next-auth/react'
+import { useSession } from '@/lib/auth'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import DashboardLayout from '@/components/DashboardLayout'
 import SimpleAITest from '@/components/SimpleAITest'
 import EnhancedMetricCard from '@/components/EnhancedMetricCard'
+import BudgetStatusSummary from '../../components/BudgetStatusSummary'
 
 export default function DashboardPage() {
   const { data: session, status } = useSession()
@@ -84,6 +85,11 @@ export default function DashboardPage() {
             description="Return on marketing investment"
           />
         </div>
+      </div>
+
+      {/* Budget Status Section */}
+      <div className="mb-8">
+        <BudgetStatusSummary />
       </div>
 
       {/* Main Content Grid */}

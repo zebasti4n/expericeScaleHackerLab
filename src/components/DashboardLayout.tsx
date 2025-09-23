@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { useSession, signOut } from 'next-auth/react'
+import { useSession } from '@/lib/auth'
+import { useAuth } from '@/lib/auth'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -20,6 +21,7 @@ import {
   XMarkIcon,
   UserCircleIcon,
   ArrowRightOnRectangleIcon,
+  InboxIcon,
 } from '@heroicons/react/24/outline'
 
 const navigation = [
@@ -28,6 +30,7 @@ const navigation = [
   { name: 'Brand Insights', href: '/dashboard/brand', icon: LightBulbIcon },
   { name: 'AI Suggestions', href: '/dashboard/ai', icon: ArrowTrendingUpIcon },
   { name: 'Sales', href: '/dashboard/sales', icon: CurrencyDollarIcon },
+  { name: 'Tickets', href: '/dashboard/tickets', icon: InboxIcon },
   { name: 'KPIs', href: '/dashboard/kpis', icon: ChartPieIcon },
   { name: 'Audience', href: '/dashboard/audience', icon: UserGroupIcon },
   { name: 'Channels', href: '/dashboard/channels', icon: SpeakerWaveIcon },
@@ -41,11 +44,12 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const { data: session, status } = useSession()
+  const { signOut } = useAuth()
   const router = useRouter()
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const handleSignOut = async () => {
-    await signOut({ redirect: false })
+    signOut()
     router.push('/login')
   }
 

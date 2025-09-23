@@ -224,7 +224,7 @@ export default function ContentCalendarPage() {
                     <div className="flex-1">
                       <div className="flex items-center space-x-3">
                         <div className="flex-shrink-0">
-                          <div className={`inline-flex px-2 py-1 text-xs font-medium rounded-full border ${platformColors[item.platform]}`}>
+                          <div className={`inline-flex px-2 py-1 text-xs font-medium rounded-full border ${platformColors[item.platform as keyof typeof platformColors]}`}>
                             {item.platform.charAt(0).toUpperCase() + item.platform.slice(1)}
                           </div>
                         </div>
@@ -242,7 +242,7 @@ export default function ContentCalendarPage() {
                           <ClockIcon className="h-4 w-4 mr-1" />
                           {item.time}
                         </div>
-                        <div className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${statusColors[item.status]}`}>
+                        <div className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${statusColors[item.status as keyof typeof statusColors]}`}>
                           {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
                         </div>
                       </div>

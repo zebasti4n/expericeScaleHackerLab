@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { signIn, getSession } from 'next-auth/react'
+import { useAuth } from '@/lib/auth'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 
@@ -10,6 +10,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const { signIn } = useAuth()
   const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -18,13 +19,9 @@ export default function LoginPage() {
     setError('')
 
     try {
-      const result = await signIn('credentials', {
-        email,
-        password,
-        redirect: false,
-      })
+      const success = await signIn(email, password)
 
-      if (result?.error) {
+      if (!success) {
         setError('Invalid credentials')
       } else {
         router.push('/dashboard')
