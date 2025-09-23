@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import DashboardLayout from '@/components/DashboardLayout'
+import EnhancedMetricCard from '@/components/EnhancedMetricCard'
 import { 
   ChatBubbleLeftRightIcon, 
   ArrowTrendingUpIcon, 
@@ -10,8 +11,48 @@ import {
   FaceSmileIcon,
   FaceFrownIcon,
   ExclamationTriangleIcon,
-  MagnifyingGlassIcon 
+  MagnifyingGlassIcon,
+  EyeIcon,
+  ChartPieIcon
 } from '@heroicons/react/24/outline'
+
+const brandMetrics = [
+  {
+    name: 'Total Mentions',
+    value: '2,847',
+    monthlyChange: '+12%',
+    yearlyChange: '+35.4%',
+    icon: ChatBubbleLeftRightIcon,
+    iconBackground: 'bg-gradient-to-r from-blue-500 to-blue-600',
+    emoji: '💬'
+  },
+  {
+    name: 'Sentiment Score',
+    value: '78%',
+    monthlyChange: '+3%',
+    yearlyChange: '+8.7%',
+    icon: HeartIcon,
+    iconBackground: 'bg-gradient-to-r from-green-500 to-green-600'
+  },
+  {
+    name: 'Share of Voice',
+    value: '28%',
+    monthlyChange: '-2%',
+    yearlyChange: '+5.2%',
+    icon: ChartPieIcon,
+    iconBackground: 'bg-gradient-to-r from-purple-500 to-purple-600',
+    emoji: '📊'
+  },
+  {
+    name: 'Reach',
+    value: '847K',
+    monthlyChange: '+18%',
+    yearlyChange: '+52.3%',
+    icon: EyeIcon,
+    iconBackground: 'bg-gradient-to-r from-yellow-500 to-orange-500',
+    emoji: '👁️'
+  }
+]
 
 const brandMentions = [
   {
@@ -63,13 +104,13 @@ const competitorData = [
   { name: 'Competitor C', shareOfVoice: 15, sentiment: 68, mentions: 520 },
 ]
 
-const sentimentColors = {
+const sentimentColors: Record<string, string> = {
   positive: 'text-green-600 bg-green-100',
   neutral: 'text-yellow-600 bg-yellow-100',
   negative: 'text-red-600 bg-red-100'
 }
 
-const influenceColors = {
+const influenceColors: Record<string, string> = {
   high: 'border-l-4 border-red-500',
   medium: 'border-l-4 border-yellow-500',
   low: 'border-l-4 border-green-500'
@@ -111,71 +152,26 @@ export default function BrandInsightsPage() {
           </div>
         </div>
 
-        {/* Key Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Total Mentions</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">2,847</p>
-                <div className="flex items-center mt-2">
-                  <ArrowTrendingUpIcon className="h-4 w-4 text-green-500 mr-1" />
-                  <span className="text-sm text-green-600">+12% vs last period</span>
-                </div>
-              </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                <span className="text-blue-600 text-xl">💬</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Sentiment Score</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">78%</p>
-                <div className="flex items-center mt-2">
-                  <ArrowTrendingUpIcon className="h-4 w-4 text-green-500 mr-1" />
-                  <span className="text-sm text-green-600">+3% vs last period</span>
-                </div>
-              </div>
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                <HeartIcon className="h-6 w-6 text-green-600" />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Share of Voice</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">28%</p>
-                <div className="flex items-center mt-2">
-                  <ArrowTrendingDownIcon className="h-4 w-4 text-red-500 mr-1" />
-                  <span className="text-sm text-red-600">-2% vs last period</span>
-                </div>
-              </div>
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                <span className="text-purple-600 text-xl">📊</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Reach</p>
-                <p className="text-3xl font-bold text-gray-900 mt-2">847K</p>
-                <div className="flex items-center mt-2">
-                  <ArrowTrendingUpIcon className="h-4 w-4 text-green-500 mr-1" />
-                  <span className="text-sm text-green-600">+18% vs last period</span>
-                </div>
-              </div>
-              <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
-                <span className="text-yellow-600 text-xl">👁️</span>
-              </div>
-            </div>
-          </div>
+        {/* Enhanced Key Metrics */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          {brandMetrics.map((metric) => (
+            <EnhancedMetricCard
+              key={metric.name}
+              title={metric.name}
+              value={metric.value}
+              monthlyChange={{ 
+                value: metric.monthlyChange, 
+                type: metric.monthlyChange.startsWith('+') ? 'increase' : 'decrease' 
+              }}
+              yearlyChange={{ 
+                value: metric.yearlyChange, 
+                type: metric.yearlyChange.startsWith('+') ? 'increase' : 'decrease' 
+              }}
+              icon={metric.icon}
+              iconBackground={metric.iconBackground}
+              emoji={metric.emoji}
+            />
+          ))}
         </div>
 
         {/* Sentiment Breakdown */}

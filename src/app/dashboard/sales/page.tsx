@@ -1,6 +1,7 @@
 'use client'
 
 import DashboardLayout from '@/components/DashboardLayout'
+import EnhancedMetricCard from '@/components/EnhancedMetricCard'
 import {
   CurrencyDollarIcon,
   UserGroupIcon,
@@ -28,71 +29,87 @@ import LineChart from '@/components/charts/LineChart'
 import BarChart from '@/components/charts/BarChart'
 import DoughnutChart from '@/components/charts/DoughnutChart'
 
-// Sales KPI Overview Data
+// Enhanced Sales KPI Overview Data with monthly and yearly changes
 const salesOverview = [
   {
     name: 'Total Pipeline Value',
     value: '$2,847,392',
-    change: '+12.5%',
+    monthlyChange: '+12.5%',
+    yearlyChange: '+35.2%',
     changeType: 'increase' as const,
     icon: CurrencyDollarIcon,
-    description: 'Sum of all open opportunities'
+    description: 'Sum of all open opportunities',
+    iconBackground: 'bg-gradient-to-r from-green-500 to-green-600'
   },
   {
     name: 'Monthly Recurring Revenue',
     value: '$347,892',
-    change: '+8.3%',
+    monthlyChange: '+8.3%',
+    yearlyChange: '+42.7%',
     changeType: 'increase' as const,
     icon: BanknotesIcon,
-    description: 'Predictable monthly revenue'
+    description: 'Predictable monthly revenue',
+    iconBackground: 'bg-gradient-to-r from-blue-500 to-blue-600'
   },
   {
     name: 'Sales Qualified Leads',
     value: '234',
-    change: '+15.2%',
+    monthlyChange: '+15.2%',
+    yearlyChange: '+28.9%',
     changeType: 'increase' as const,
     icon: UserGroupIcon,
-    description: 'Leads ready for sales outreach'
+    description: 'Leads ready for sales outreach',
+    iconBackground: 'bg-gradient-to-r from-purple-500 to-purple-600'
   },
   {
     name: 'Average Deal Size',
     value: '$24,890',
-    change: '-3.1%',
+    monthlyChange: '-3.1%',
+    yearlyChange: '+12.4%',
     changeType: 'decrease' as const,
     icon: TagIcon,
-    description: 'Average value per closed deal'
+    description: 'Average value per closed deal',
+    iconBackground: 'bg-gradient-to-r from-orange-500 to-red-500'
   },
   {
     name: 'Sales Cycle Length',
     value: '42 days',
-    change: '-5.8%',
+    monthlyChange: '-5.8%',
+    yearlyChange: '-12.3%',
     changeType: 'increase' as const,
     icon: ClockIcon,
-    description: 'Average time to close deals'
+    description: 'Average time to close deals',
+    iconBackground: 'bg-gradient-to-r from-indigo-500 to-indigo-600'
   },
   {
     name: 'Win Rate',
     value: '34.2%',
-    change: '+2.4%',
+    monthlyChange: '+2.4%',
+    yearlyChange: '+8.1%',
     changeType: 'increase' as const,
     icon: TrophyIcon,
-    description: 'Percentage of won opportunities'
+    description: 'Percentage of won opportunities',
+    iconBackground: 'bg-gradient-to-r from-yellow-500 to-orange-500'
   },
   {
     name: 'Customer Acquisition Cost',
     value: '$2,890',
-    change: '-8.7%',
+    monthlyChange: '-8.7%',
+    yearlyChange: '-15.2%',
     changeType: 'increase' as const,
     icon: ChartBarIcon,
-    description: 'Cost to acquire new customer'
+    description: 'Cost to acquire new customer',
+    iconBackground: 'bg-gradient-to-r from-teal-500 to-cyan-600'
   },
   {
     name: 'Customer Lifetime Value',
     value: '$89,450',
-    change: '+18.9%',
+    monthlyChange: '+18.9%',
+    yearlyChange: '+56.7%',
     changeType: 'increase' as const,
     icon: HandRaisedIcon,
-    description: 'Expected revenue per customer'
+    description: 'Expected revenue per customer',
+    iconBackground: 'bg-gradient-to-r from-pink-500 to-rose-500'
   }
 ]
 
@@ -408,40 +425,20 @@ export default function SalesPage() {
           </div>
         </div>
 
-        {/* Key Metrics Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {salesOverview.map((metric) => {
-            const Icon = metric.icon
-            const TrendIcon = metric.changeType === 'increase' ? ArrowTrendingUpIcon : ArrowTrendingDownIcon
-            const trendColor = metric.changeType === 'increase' ? 'text-green-600' : 'text-red-600'
-            
-            return (
-              <div key={metric.name} className="bg-white rounded-lg shadow p-6">
-                <div className="flex items-center">
-                  <div className="flex-shrink-0">
-                    <Icon className="h-8 w-8 text-blue-600" />
-                  </div>
-                  <div className="ml-5 w-0 flex-1">
-                    <dl>
-                      <dt className="text-sm font-medium text-gray-500 truncate">
-                        {metric.name}
-                      </dt>
-                      <dd className="flex items-baseline">
-                        <div className="text-2xl font-semibold text-gray-900">
-                          {metric.value}
-                        </div>
-                        <div className={`ml-2 flex items-baseline text-sm font-semibold ${trendColor}`}>
-                          <TrendIcon className="self-center flex-shrink-0 h-4 w-4" />
-                          <span className="ml-1">{metric.change}</span>
-                        </div>
-                      </dd>
-                      <dd className="text-xs text-gray-500 mt-1">{metric.description}</dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+        {/* Enhanced Key Metrics Overview */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          {salesOverview.map((metric) => (
+            <EnhancedMetricCard
+              key={metric.name}
+              title={metric.name}
+              value={metric.value}
+              monthlyChange={{ value: metric.monthlyChange, type: metric.changeType }}
+              yearlyChange={{ value: metric.yearlyChange, type: metric.changeType }}
+              icon={metric.icon}
+              iconBackground={metric.iconBackground}
+              description={metric.description}
+            />
+          ))}
         </div>
 
         {/* Sales Pipeline and Revenue Trends */}

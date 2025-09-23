@@ -1,6 +1,7 @@
 'use client'
 
 import DashboardLayout from '@/components/DashboardLayout'
+import EnhancedMetricCard from '@/components/EnhancedMetricCard'
 import LLMAnalytics from '@/components/LLMAnalytics'
 import ChannelPerformanceTrends from '@/components/ChannelPerformanceTrends'
 import { 
@@ -20,36 +21,40 @@ const channelOverview = [
     traffic: '32.5%',
     conversions: '8.2%',
     revenue: '$42,350',
+    monthlyTrend: '+12%',
+    yearlyTrend: '+34.5%',
     icon: ShareIcon,
-    color: 'bg-blue-500',
-    trend: '+12%'
+    iconBackground: 'bg-gradient-to-r from-blue-500 to-blue-600'
   },
   {
     name: 'Email Marketing',
     traffic: '28.1%',
     conversions: '12.8%',
     revenue: '$38,920',
+    monthlyTrend: '+8%',
+    yearlyTrend: '+25.3%',
     icon: EnvelopeIcon,
-    color: 'bg-green-500',
-    trend: '+8%'
+    iconBackground: 'bg-gradient-to-r from-green-500 to-green-600'
   },
   {
     name: 'Organic Search',
     traffic: '24.3%',
     conversions: '6.4%',
     revenue: '$29,180',
+    monthlyTrend: '+15%',
+    yearlyTrend: '+42.1%',
     icon: MagnifyingGlassIcon,
-    color: 'bg-purple-500',
-    trend: '+15%'
+    iconBackground: 'bg-gradient-to-r from-purple-500 to-purple-600'
   },
   {
     name: 'Paid Advertising',
     traffic: '15.1%',
     conversions: '14.2%',
     revenue: '$52,470',
+    monthlyTrend: '+22%',
+    yearlyTrend: '+67.8%',
     icon: CurrencyDollarIcon,
-    color: 'bg-orange-500',
-    trend: '+22%'
+    iconBackground: 'bg-gradient-to-r from-orange-500 to-red-500'
   }
 ]
 
@@ -155,38 +160,20 @@ export default function ChannelsPage() {
           <p className="mt-2 text-gray-600">Track performance across all your marketing channels</p>
         </div>
 
-        {/* Channel Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {channelOverview.map((channel) => {
-            const Icon = channel.icon
-            return (
-              <div key={channel.name} className="bg-white rounded-lg shadow p-6">
-                <div className="flex items-center">
-                  <div className={`flex-shrink-0 p-3 rounded-md ${channel.color}`}>
-                    <Icon className="h-6 w-6 text-white" />
-                  </div>
-                  <div className="ml-5 w-0 flex-1">
-                    <dl>
-                      <dt className="text-sm font-medium text-gray-500 truncate">
-                        {channel.name}
-                      </dt>
-                      <dd className="flex items-baseline">
-                        <div className="text-lg font-semibold text-gray-900">
-                          {channel.revenue}
-                        </div>
-                        <div className="ml-2 flex items-baseline text-sm font-semibold text-green-600">
-                          {channel.trend}
-                        </div>
-                      </dd>
-                      <dd className="text-sm text-gray-500">
-                        {channel.traffic} traffic • {channel.conversions} conv rate
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+        {/* Enhanced Channel Overview Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          {channelOverview.map((channel) => (
+            <EnhancedMetricCard
+              key={channel.name}
+              title={channel.name}
+              value={channel.revenue}
+              monthlyChange={{ value: channel.monthlyTrend, type: 'increase' }}
+              yearlyChange={{ value: channel.yearlyTrend, type: 'increase' }}
+              icon={channel.icon}
+              iconBackground={channel.iconBackground}
+              description={`${channel.traffic} traffic • ${channel.conversions} conv rate`}
+            />
+          ))}
         </div>
 
         {/* Social Media Performance */}

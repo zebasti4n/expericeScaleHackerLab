@@ -1,6 +1,7 @@
 'use client'
 
 import DashboardLayout from '@/components/DashboardLayout'
+import EnhancedMetricCard from '@/components/EnhancedMetricCard'
 import { 
   UserGroupIcon, 
   GlobeAltIcon, 
@@ -14,30 +15,34 @@ const audienceOverview = [
   {
     name: 'Total Audience',
     value: '45,231',
-    change: '+12.5%',
+    monthlyChange: '+12.5%',
+    yearlyChange: '+38.7%',
     icon: UserGroupIcon,
-    color: 'bg-blue-500'
+    iconBackground: 'bg-gradient-to-r from-blue-500 to-blue-600'
   },
   {
     name: 'Active Users',
     value: '32,145',
-    change: '+8.2%',
+    monthlyChange: '+8.2%',
+    yearlyChange: '+29.3%',
     icon: HeartIcon,
-    color: 'bg-green-500'
+    iconBackground: 'bg-gradient-to-r from-green-500 to-green-600'
   },
   {
     name: 'New Users',
     value: '8,924',
-    change: '+15.3%',
+    monthlyChange: '+15.3%',
+    yearlyChange: '+42.1%',
     icon: UserGroupIcon,
-    color: 'bg-purple-500'
+    iconBackground: 'bg-gradient-to-r from-purple-500 to-purple-600'
   },
   {
     name: 'Engagement Rate',
     value: '6.8%',
-    change: '+2.1%',
+    monthlyChange: '+2.1%',
+    yearlyChange: '+8.4%',
     icon: ClockIcon,
-    color: 'bg-orange-500'
+    iconBackground: 'bg-gradient-to-r from-orange-500 to-red-500'
   }
 ]
 
@@ -81,35 +86,19 @@ export default function AudiencePage() {
           <p className="mt-2 text-gray-600">Understand your audience demographics, behavior, and engagement patterns</p>
         </div>
 
-        {/* Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {audienceOverview.map((item) => {
-            const Icon = item.icon
-            return (
-              <div key={item.name} className="bg-white rounded-lg shadow p-6">
-                <div className="flex items-center">
-                  <div className={`flex-shrink-0 p-3 rounded-md ${item.color}`}>
-                    <Icon className="h-6 w-6 text-white" />
-                  </div>
-                  <div className="ml-5 w-0 flex-1">
-                    <dl>
-                      <dt className="text-sm font-medium text-gray-500 truncate">
-                        {item.name}
-                      </dt>
-                      <dd className="flex items-baseline">
-                        <div className="text-2xl font-semibold text-gray-900">
-                          {item.value}
-                        </div>
-                        <div className="ml-2 flex items-baseline text-sm font-semibold text-green-600">
-                          {item.change}
-                        </div>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+        {/* Enhanced Overview Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          {audienceOverview.map((item) => (
+            <EnhancedMetricCard
+              key={item.name}
+              title={item.name}
+              value={item.value}
+              monthlyChange={{ value: item.monthlyChange, type: 'increase' }}
+              yearlyChange={{ value: item.yearlyChange, type: 'increase' }}
+              icon={item.icon}
+              iconBackground={item.iconBackground}
+            />
+          ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

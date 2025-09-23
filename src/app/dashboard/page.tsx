@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import DashboardLayout from '@/components/DashboardLayout'
 import SimpleAITest from '@/components/SimpleAITest'
+import EnhancedMetricCard from '@/components/EnhancedMetricCard'
 
 export default function DashboardPage() {
   const { data: session, status } = useSession()
@@ -41,76 +42,48 @@ export default function DashboardPage() {
       <div className="mb-8">
         <h2 className="text-xl font-semibold text-gray-900 mb-6">KPIs</h2>
         
-        {/* KPI Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200">
-          <div className="p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white text-xl">📈</span>
-                </div>
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Total Revenue</p>
-                <p className="text-2xl font-bold text-gray-900">$847,392</p>
-                <p className="text-sm text-green-600">+12.5% from last month</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Enhanced KPI Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <EnhancedMetricCard
+            title="Total Revenue"
+            value="$847,392"
+            monthlyChange={{ value: '+12.5%', type: 'increase' }}
+            yearlyChange={{ value: '+43.2%', type: 'increase' }}
+            emoji="📈"
+            iconBackground="bg-gradient-to-r from-blue-500 to-blue-600"
+            description="Revenue from all marketing channels"
+          />
 
-        <div className="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200">
-          <div className="p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white text-xl">👥</span>
-                </div>
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">New Customers</p>
-                <p className="text-2xl font-bold text-gray-900">1,423</p>
-                <p className="text-sm text-green-600">+8.2% from last month</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          <EnhancedMetricCard
+            title="New Customers"
+            value="1,423"
+            monthlyChange={{ value: '+8.2%', type: 'increase' }}
+            yearlyChange={{ value: '+28.7%', type: 'increase' }}
+            emoji="👥"
+            iconBackground="bg-gradient-to-r from-green-500 to-green-600"
+            description="New customer acquisitions"
+          />
 
-        <div className="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200">
-          <div className="p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white text-xl">💬</span>
-                </div>
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Engagement Rate</p>
-                <p className="text-2xl font-bold text-gray-900">4.8%</p>
-                <p className="text-sm text-green-600">+0.7% from last month</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          <EnhancedMetricCard
+            title="Engagement Rate"
+            value="4.8%"
+            monthlyChange={{ value: '+0.7%', type: 'increase' }}
+            yearlyChange={{ value: '+1.9%', type: 'increase' }}
+            emoji="💬"
+            iconBackground="bg-gradient-to-r from-purple-500 to-purple-600"
+            description="Average engagement across all platforms"
+          />
 
-        <div className="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200">
-          <div className="p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <div className="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center">
-                  <span className="text-white text-xl">💰</span>
-                </div>
-              </div>
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">ROI</p>
-                <p className="text-2xl font-bold text-gray-900">347%</p>
-                <p className="text-sm text-green-600">+23% from last month</p>
-              </div>
-            </div>
-          </div>
+          <EnhancedMetricCard
+            title="ROI"
+            value="347%"
+            monthlyChange={{ value: '+23%', type: 'increase' }}
+            yearlyChange={{ value: '+89%', type: 'increase' }}
+            emoji="💰"
+            iconBackground="bg-gradient-to-r from-yellow-500 to-orange-500"
+            description="Return on marketing investment"
+          />
         </div>
-      </div>
       </div>
 
       {/* Main Content Grid */}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import EnhancedMetricCard from './EnhancedMetricCard'
 import { 
   CurrencyDollarIcon,
   CheckCircleIcon,
@@ -330,47 +331,47 @@ export default function ScaleHackerKPIs() {
         </div>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-lg shadow border">
-          <div className="flex items-center">
-            <ChartBarIcon className="w-8 h-8 text-blue-500" />
-            <div className="ml-3">
-              <p className="text-sm font-medium text-gray-600">Total Metrics</p>
-              <p className="text-lg font-bold text-gray-900">{totalMetrics}</p>
-            </div>
-          </div>
-        </div>
+      {/* Enhanced Summary Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <EnhancedMetricCard
+          title="Total Metrics"
+          value={totalMetrics.toString()}
+          monthlyChange={{ value: '+5.2%', type: 'increase' }}
+          yearlyChange={{ value: '+15.8%', type: 'increase' }}
+          icon={ChartBarIcon}
+          iconBackground="bg-gradient-to-r from-blue-500 to-blue-600"
+          description="Total KPI metrics tracked"
+        />
         
-        <div className="bg-white p-4 rounded-lg shadow border">
-          <div className="flex items-center">
-            <CheckCircleIcon className="w-8 h-8 text-green-500" />
-            <div className="ml-3">
-              <p className="text-sm font-medium text-gray-600">Completed</p>
-              <p className="text-lg font-bold text-gray-900">{completedMetrics}</p>
-            </div>
-          </div>
-        </div>
+        <EnhancedMetricCard
+          title="Completed"
+          value={completedMetrics.toString()}
+          monthlyChange={{ value: '+12.1%', type: 'increase' }}
+          yearlyChange={{ value: '+34.5%', type: 'increase' }}
+          icon={CheckCircleIcon}
+          iconBackground="bg-gradient-to-r from-green-500 to-green-600"
+          description="Successfully completed metrics"
+        />
         
-        <div className="bg-white p-4 rounded-lg shadow border">
-          <div className="flex items-center">
-            <ArrowTrendingUpIcon className="w-8 h-8 text-purple-500" />
-            <div className="ml-3">
-              <p className="text-sm font-medium text-gray-600">Completion Rate</p>
-              <p className="text-lg font-bold text-gray-900">{completionRate.toFixed(1)}%</p>
-            </div>
-          </div>
-        </div>
+        <EnhancedMetricCard
+          title="Completion Rate"
+          value={`${completionRate.toFixed(1)}%`}
+          monthlyChange={{ value: '+8.3%', type: 'increase' }}
+          yearlyChange={{ value: '+21.7%', type: 'increase' }}
+          icon={ArrowTrendingUpIcon}
+          iconBackground="bg-gradient-to-r from-purple-500 to-purple-600"
+          description="Percentage of metrics achieved"
+        />
         
-        <div className="bg-white p-4 rounded-lg shadow border">
-          <div className="flex items-center">
-            <CurrencyDollarIcon className="w-8 h-8 text-orange-500" />
-            <div className="ml-3">
-              <p className="text-sm font-medium text-gray-600">Total Weight</p>
-              <p className="text-lg font-bold text-gray-900">{totalWeight.toFixed(2)}</p>
-            </div>
-          </div>
-        </div>
+        <EnhancedMetricCard
+          title="Total Weight"
+          value={totalWeight.toFixed(2)}
+          monthlyChange={{ value: '+2.8%', type: 'increase' }}
+          yearlyChange={{ value: '+9.4%', type: 'increase' }}
+          icon={CurrencyDollarIcon}
+          iconBackground="bg-gradient-to-r from-orange-500 to-red-500"
+          description="Weighted impact score"
+        />
       </div>
 
       {/* KPIs Table */}

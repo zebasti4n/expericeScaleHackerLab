@@ -1,6 +1,7 @@
 'use client'
 
 import DashboardLayout from '@/components/DashboardLayout'
+import EnhancedMetricCard from '@/components/EnhancedMetricCard'
 import LineChart from '@/components/charts/LineChart'
 import BarChart from '@/components/charts/BarChart'
 import DoughnutChart from '@/components/charts/DoughnutChart'
@@ -35,30 +36,38 @@ const analyticsOverview = [
   {
     name: 'Total Page Views',
     value: '2.1M',
-    change: '+12.3%',
+    monthlyChange: '+12.3%',
+    yearlyChange: '+45.7%',
     changeType: 'increase',
-    icon: EyeIcon
+    icon: EyeIcon,
+    iconBackground: 'bg-gradient-to-r from-blue-500 to-blue-600'
   },
   {
     name: 'Unique Visitors',
     value: '324K',
-    change: '+8.7%',
+    monthlyChange: '+8.7%',
+    yearlyChange: '+32.1%',
     changeType: 'increase',
-    icon: CursorArrowRaysIcon
+    icon: CursorArrowRaysIcon,
+    iconBackground: 'bg-gradient-to-r from-green-500 to-green-600'
   },
   {
     name: 'Avg Session Duration',
     value: '4m 32s',
-    change: '+15.2%',
+    monthlyChange: '+15.2%',
+    yearlyChange: '+23.8%',
     changeType: 'increase',
-    icon: ClockIcon
+    icon: ClockIcon,
+    iconBackground: 'bg-gradient-to-r from-purple-500 to-purple-600'
   },
   {
     name: 'Bounce Rate',
     value: '34.2%',
-    change: '-5.1%',
+    monthlyChange: '-5.1%',
+    yearlyChange: '-12.4%',
     changeType: 'decrease',
-    icon: DocumentChartBarIcon
+    icon: DocumentChartBarIcon,
+    iconBackground: 'bg-gradient-to-r from-orange-500 to-red-500'
   }
 ]
 
@@ -104,39 +113,19 @@ export default function AnalyticsPage() {
           <p className="mt-2 text-gray-600">Comprehensive analytics and insights into your marketing performance</p>
         </div>
 
-        {/* Overview Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {analyticsOverview.map((metric) => {
-            const Icon = metric.icon
-            const TrendIcon = metric.changeType === 'increase' ? ArrowTrendingUpIcon : ArrowTrendingDownIcon
-            const trendColor = metric.changeType === 'increase' ? 'text-green-600' : 'text-red-600'
-            
-            return (
-              <div key={metric.name} className="bg-white rounded-lg shadow p-6">
-                <div className="flex items-center">
-                  <div className="flex-shrink-0">
-                    <Icon className="h-8 w-8 text-gray-400" />
-                  </div>
-                  <div className="ml-5 w-0 flex-1">
-                    <dl>
-                      <dt className="text-sm font-medium text-gray-500 truncate">
-                        {metric.name}
-                      </dt>
-                      <dd className="flex items-baseline">
-                        <div className="text-2xl font-semibold text-gray-900">
-                          {metric.value}
-                        </div>
-                        <div className={`ml-2 flex items-baseline text-sm font-semibold ${trendColor}`}>
-                          <TrendIcon className="self-center flex-shrink-0 h-4 w-4" />
-                          <span className="ml-1">{metric.change}</span>
-                        </div>
-                      </dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+        {/* Enhanced Overview Metrics */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          {analyticsOverview.map((metric) => (
+            <EnhancedMetricCard
+              key={metric.name}
+              title={metric.name}
+              value={metric.value}
+              monthlyChange={{ value: metric.monthlyChange, type: metric.changeType as 'increase' | 'decrease' }}
+              yearlyChange={{ value: metric.yearlyChange, type: metric.changeType as 'increase' | 'decrease' }}
+              icon={metric.icon}
+              iconBackground={metric.iconBackground}
+            />
+          ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
