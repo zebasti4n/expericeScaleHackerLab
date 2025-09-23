@@ -18,7 +18,11 @@ import {
   HandRaisedIcon,
   BuildingOfficeIcon,
   CheckCircleIcon,
-  XMarkIcon
+  XMarkIcon,
+  ExclamationTriangleIcon,
+  LightBulbIcon,
+  ChartPieIcon,
+  ClipboardDocumentListIcon
 } from '@heroicons/react/24/outline'
 import LineChart from '@/components/charts/LineChart'
 import BarChart from '@/components/charts/BarChart'
@@ -237,6 +241,152 @@ const topAccounts = [
     health: 'excellent'
   }
 ]
+
+// Lost Deals Data with AI Insights
+const lostDeals = [
+  {
+    id: 1,
+    company: 'Tech Innovators Ltd',
+    contact: 'Mark Stevens',
+    value: 85000,
+    lostDate: '2025-09-15',
+    lostReason: 'Price',
+    stage: 'Negotiation',
+    daysInPipeline: 45,
+    rep: 'Sarah Johnson',
+    competitor: 'CompetitorX',
+    lastActivity: 'Pricing proposal discussion',
+    aiInsight: 'High-value deal lost due to pricing. Consider value-based pricing strategy for similar prospects.',
+    category: 'pricing',
+    industry: 'Technology',
+    dealSize: 'large'
+  },
+  {
+    id: 2,
+    company: 'StartupCorp',
+    contact: 'Jennifer Lee',
+    value: 25000,
+    lostDate: '2025-09-18',
+    lostReason: 'Budget constraints',
+    stage: 'Proposal',
+    daysInPipeline: 28,
+    rep: 'Michael Chen',
+    competitor: 'None',
+    lastActivity: 'Budget revision request',
+    aiInsight: 'Startup showed strong interest but lacked budget. Potential for future engagement when funding secured.',
+    category: 'budget',
+    industry: 'Startup',
+    dealSize: 'small'
+  },
+  {
+    id: 3,
+    company: 'Enterprise Solutions Inc',
+    contact: 'David Wilson',
+    value: 150000,
+    lostDate: '2025-09-20',
+    lostReason: 'Feature gap',
+    stage: 'Demo',
+    daysInPipeline: 62,
+    rep: 'Emma Rodriguez',
+    competitor: 'MajorPlayer',
+    lastActivity: 'Feature comparison discussion',
+    aiInsight: 'Lost to competitor with superior reporting features. This is the 3rd deal lost for similar reasons - consider product roadmap update.',
+    category: 'product',
+    industry: 'Enterprise',
+    dealSize: 'large'
+  },
+  {
+    id: 4,
+    company: 'Mid-Market Solutions',
+    contact: 'Rachel Brown',
+    value: 45000,
+    lostDate: '2025-09-22',
+    lostReason: 'Timing',
+    stage: 'Qualification',
+    daysInPipeline: 21,
+    rep: 'Michael Chen',
+    competitor: 'None',
+    lastActivity: 'Implementation timeline discussion',
+    aiInsight: 'Deal timing didn\'t align with client\'s roadmap. Schedule follow-up for Q1 2026 when they plan to implement.',
+    category: 'timing',
+    industry: 'Technology',
+    dealSize: 'medium'
+  }
+]
+
+// Lost Deal Insights Data
+const lostDealInsights = {
+  totalLostValue: 305000,
+  totalLostDeals: 4,
+  avgDaysInPipeline: 39,
+  topLossReasons: [
+    { reason: 'Price', count: 1, percentage: 25, value: 85000 },
+    { reason: 'Budget constraints', count: 1, percentage: 25, value: 25000 },
+    { reason: 'Feature gap', count: 1, percentage: 25, value: 150000 },
+    { reason: 'Timing', count: 1, percentage: 25, value: 45000 }
+  ],
+  competitorAnalysis: [
+    { competitor: 'CompetitorX', deals: 1, value: 85000, winRate: '12%' },
+    { competitor: 'MajorPlayer', deals: 1, value: 150000, winRate: '8%' },
+    { competitor: 'None', deals: 2, value: 70000, winRate: 'N/A' }
+  ],
+  aiRecommendations: [
+    {
+      priority: 'high',
+      category: 'Product',
+      title: 'Enhance Reporting Features',
+      description: 'Multiple deals lost due to reporting gaps. Competitive analysis shows this is a key differentiator.',
+      impact: 'Could prevent $150K+ future losses',
+      action: 'Schedule product roadmap review'
+    },
+    {
+      priority: 'medium',
+      category: 'Pricing',
+      title: 'Value-Based Pricing Strategy',
+      description: 'High-value deals sensitive to price. Consider ROI-focused pricing presentations.',
+      impact: 'Could improve large deal closure rate by 15%',
+      action: 'Develop value proposition templates'
+    },
+    {
+      priority: 'medium',
+      category: 'Process',
+      title: 'Budget Qualification Improvement',
+      description: 'Better budget qualification could prevent waste of sales cycles on underfunded prospects.',
+      impact: 'Reduce wasted time by 20%',
+      action: 'Update qualification criteria'
+    },
+    {
+      priority: 'low',
+      category: 'Follow-up',
+      title: 'Timing-Based Nurture Program',
+      description: 'Set up automated follow-up for timing-related losses to re-engage when ready.',
+      impact: 'Could recover 30% of timing losses',
+      action: 'Create nurture campaigns'
+    }
+  ]
+}
+
+// Lost Deal Trends Data for Chart
+const lostDealTrendsData = {
+  labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+  datasets: [
+    {
+      label: 'Lost Deal Value',
+      data: [45000, 67000, 23000, 89000, 34000, 56000, 78000, 45000, 305000],
+      borderColor: 'rgb(239, 68, 68)',
+      backgroundColor: 'rgba(239, 68, 68, 0.1)',
+      tension: 0.4
+    },
+    {
+      label: 'Lost Deal Count',
+      data: [2, 3, 1, 4, 2, 3, 3, 2, 4],
+      borderColor: 'rgb(245, 158, 11)',
+      backgroundColor: 'rgba(245, 158, 11, 0.1)',
+      tension: 0.4,
+      yAxisID: 'y1'
+    }
+  ]
+}
 
 export default function SalesPage() {
   return (
@@ -476,6 +626,185 @@ export default function SalesPage() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Lost Deals Analysis with AI Insights */}
+        <div className="bg-white shadow rounded-lg">
+          <div className="px-6 py-4 border-b border-gray-200">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-medium text-gray-900">Lost Deals Analysis</h2>
+                <p className="text-sm text-gray-500">AI-powered insights from lost opportunities</p>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <ExclamationTriangleIcon className="h-5 w-5 text-red-500" />
+                <span>${lostDealInsights.totalLostValue.toLocaleString()} lost this month</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Lost Deals Overview Metrics */}
+          <div className="px-6 py-4 bg-red-50 border-b border-gray-200">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-red-600">${lostDealInsights.totalLostValue.toLocaleString()}</div>
+                <div className="text-sm text-gray-600">Total Lost Value</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-red-600">{lostDealInsights.totalLostDeals}</div>
+                <div className="text-sm text-gray-600">Deals Lost</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-red-600">{lostDealInsights.avgDaysInPipeline}</div>
+                <div className="text-sm text-gray-600">Avg Days in Pipeline</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-red-600">4</div>
+                <div className="text-sm text-gray-600">Top Loss Reasons</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Recent Lost Deals */}
+              <div>
+                <h3 className="text-md font-medium text-gray-900 mb-4">Recent Lost Deals</h3>
+                <div className="space-y-4">
+                  {lostDeals.map((deal) => (
+                    <div key={deal.id} className="border border-red-200 rounded-lg p-4 bg-red-50">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center">
+                          <BuildingOfficeIcon className="h-4 w-4 text-red-500 mr-2" />
+                          <div>
+                            <h4 className="text-sm font-medium text-gray-900">{deal.company}</h4>
+                            <p className="text-xs text-gray-500">{deal.contact}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-sm font-medium text-red-600">
+                            -${deal.value.toLocaleString()}
+                          </span>
+                          <p className="text-xs text-gray-500">{deal.lostDate}</p>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-600 mb-2">
+                        <span className="font-medium">Reason:</span> {deal.lostReason} | 
+                        <span className="ml-1 font-medium">Stage:</span> {deal.stage} | 
+                        <span className="ml-1 font-medium">Competitor:</span> {deal.competitor}
+                      </div>
+                      <div className="bg-white rounded p-2 border-l-4 border-blue-400">
+                        <div className="flex items-start">
+                          <LightBulbIcon className="h-4 w-4 text-blue-500 mr-2 mt-0.5 flex-shrink-0" />
+                          <p className="text-xs text-blue-700">{deal.aiInsight}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Loss Reasons Analysis */}
+              <div>
+                <h3 className="text-md font-medium text-gray-900 mb-4">Loss Reasons Breakdown</h3>
+                <div className="space-y-3">
+                  {lostDealInsights.topLossReasons.map((reason, index) => (
+                    <div key={reason.reason} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-center">
+                        <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                          <span className="text-red-600 text-sm font-bold">{index + 1}</span>
+                        </div>
+                        <div>
+                          <div className="text-sm font-medium text-gray-900">{reason.reason}</div>
+                          <div className="text-xs text-gray-500">{reason.count} deal(s)</div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-medium text-gray-900">${reason.value.toLocaleString()}</div>
+                        <div className="text-xs text-gray-500">{reason.percentage}%</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Competitor Analysis */}
+                <h3 className="text-md font-medium text-gray-900 mt-6 mb-4">Competitor Impact</h3>
+                <div className="space-y-2">
+                  {lostDealInsights.competitorAnalysis.map((comp) => (
+                    <div key={comp.competitor} className="flex items-center justify-between p-2 bg-yellow-50 rounded">
+                      <div>
+                        <span className="text-sm font-medium text-gray-900">{comp.competitor}</span>
+                        <span className="text-xs text-gray-500 ml-2">({comp.deals} deals)</span>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm text-gray-900">${comp.value.toLocaleString()}</div>
+                        <div className="text-xs text-yellow-600">Win rate: {comp.winRate}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* AI Recommendations */}
+        <div className="bg-white shadow rounded-lg">
+          <div className="px-6 py-4 border-b border-gray-200">
+            <div className="flex items-center">
+              <LightBulbIcon className="h-6 w-6 text-blue-500 mr-3" />
+              <div>
+                <h2 className="text-lg font-medium text-gray-900">AI-Powered Recommendations</h2>
+                <p className="text-sm text-gray-500">Data-driven suggestions to reduce future losses</p>
+              </div>
+            </div>
+          </div>
+          <div className="p-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {lostDealInsights.aiRecommendations.map((rec, index) => (
+                <div key={index} className={`border rounded-lg p-4 ${
+                  rec.priority === 'high' ? 'border-red-200 bg-red-50' :
+                  rec.priority === 'medium' ? 'border-yellow-200 bg-yellow-50' :
+                  'border-blue-200 bg-blue-50'
+                }`}>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center">
+                      <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                        rec.priority === 'high' ? 'bg-red-100 text-red-800' :
+                        rec.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-blue-100 text-blue-800'
+                      }`}>
+                        {rec.priority.toUpperCase()}
+                      </span>
+                      <span className="ml-2 text-xs text-gray-500">{rec.category}</span>
+                    </div>
+                    <ClipboardDocumentListIcon className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <h3 className="text-sm font-medium text-gray-900 mb-2">{rec.title}</h3>
+                  <p className="text-sm text-gray-600 mb-3">{rec.description}</p>
+                  <div className="text-xs text-gray-500 mb-2">
+                    <strong>Expected Impact:</strong> {rec.impact}
+                  </div>
+                  <div className="text-xs">
+                    <strong className="text-gray-700">Next Action:</strong> {rec.action}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Lost Deal Trends Chart */}
+        <div className="bg-white shadow rounded-lg p-6">
+          <div className="flex items-center mb-4">
+            <ChartPieIcon className="h-6 w-6 text-gray-400 mr-3" />
+            <h2 className="text-lg font-medium text-gray-900">Lost Deal Trends</h2>
+          </div>
+          <LineChart
+            title=""
+            data={lostDealTrendsData}
+            height={300}
+          />
         </div>
       </div>
     </DashboardLayout>
